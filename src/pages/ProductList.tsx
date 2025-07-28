@@ -23,13 +23,10 @@ const ProductList: React.FC<ProductListProps> = ({ selectedCategory }) => {
 
   useEffect(() => {
     const fetchProducts = async () => {
-      setLoading(true); // kategori degisince spinneri baslat
+      setLoading(true); // loading durumunu başlat
 
       const cacheKey = `products_${selectedCategory}`;
       const cached = localStorage.getItem(cacheKey);
-
-      // spinner için başlangıç zamanı al
-      const startTime = Date.now();
 
       if (cached !== null) {
         setProducts(JSON.parse(cached));
@@ -46,12 +43,7 @@ const ProductList: React.FC<ProductListProps> = ({ selectedCategory }) => {
         }
       }
 
-      // saniye spinner göster
-      const elapsed = Date.now() - startTime;
-      const delay = Math.max(0, 100 - elapsed);
-      setTimeout(() => {
-        setLoading(false);
-      }, delay);
+      setLoading(false); // loading durumunu sonlandır
     };
 
     fetchProducts();

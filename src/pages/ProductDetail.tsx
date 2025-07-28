@@ -24,33 +24,28 @@ const ProductDetail: React.FC = () => {
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => { //sayfa acilinca calisacak
+  useEffect(() => {
     const fetchProduct = async () => {
       const cacheKey = `product_${id}`;
       const cached = localStorage.getItem(cacheKey);
 
-      const startTime = Date.now(); // spinner süresini kontrol etmek icin
+      setLoading(true); // Yükleme durumunu başlat
 
       if (cached) {
         setProduct(JSON.parse(cached));
+        setLoading(false); // Cache kullanıldı, yükleme durumu sonlandır
       } else {
         try {
           const res = await fetch(`https://fakestoreapi.com/products/${id}`);
           const data = await res.json();
           setProduct(data);
           localStorage.setItem(cacheKey, JSON.stringify(data));
+          setLoading(false); // Veriler alındı, yükleme durumu sonlandır
         } catch (error) {
           console.error("Ürün getirilemedi:", error);
+          setLoading(false); // Hata durumunda da yükleme durumu sonlandır
         }
       }
-
-      //  gecikme, spinner göster
-      const elapsed = Date.now() - startTime;
-      const delay = Math.max(0, 100 - elapsed);
-
-      setTimeout(() => {
-        setLoading(false);
-      }, delay);
     };
 
     fetchProduct();
