@@ -1,0 +1,23 @@
+body {
+  margin: 0;
+  padding-top: 60px; /* navbar yüksekliği kadar */
+}
+.product-detail-div {
+  max-width: 800px;
+  margin: 80px auto 20px auto;
+  padding: 20px;
+  border-radius: 16px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  background-color: #fafafa;
+  text-align: center;
+}
+.product-detail-div:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+.card-detail-buttons-box {
+  display: flex;
+  justify-content: space-between;
+}

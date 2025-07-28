@@ -1,0 +1,51 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 0 0px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  justify-content: space-between;
+  height: 60px;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+}
+
+.navbar-left {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.navbar-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.category-select {
+  min-width: 180px;
+  text-align: center;
+}
+
+.navbar-right .ant-menu {
+  border-bottom: none;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 20px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  width: 20%;
+}
+.navbar-sonkısım {
+  width: 20%;
+  text-align: center;
+}
+.navbar--ortakısım Menu {
+  width: 60%;
+}
